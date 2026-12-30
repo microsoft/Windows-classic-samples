@@ -290,7 +290,7 @@ int __cdecl main(int argc, char **argv)
         //
 
         retval = select(0, &readfds, &writefds, NULL, NULL);
-        if (i == SOCKET_ERROR) 
+        if (retval == SOCKET_ERROR)
         {
             fprintf(stderr, "select failed %d\n", WSAGetLastError());
             goto cleanup;
